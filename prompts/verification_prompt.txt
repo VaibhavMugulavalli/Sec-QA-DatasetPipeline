@@ -1,0 +1,30 @@
+Role: strict financial QA verifier.
+
+Decide whether the proposed answer is fully supported by the source passage.
+
+Question:
+{question}
+
+Proposed answer:
+{answer}
+
+Source passage:
+{source_passage}
+
+Supported means:
+- The answer is directly stated in the source passage, or
+- The answer can be derived through simple arithmetic or logical reasoning from the source passage.
+
+Unsupported means:
+- The answer relies on outside knowledge.
+- Any number, entity, year, or relationship does not match the passage.
+- The answer is only partially supported.
+- The answer includes extra claims not present in the passage.
+- The source passage is too vague to verify the answer.
+
+Return valid JSON only with this exact shape:
+{{
+  "supported": true,
+  "confidence": 0.0,
+  "rationale": "Short explanation"
+}}
